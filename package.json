@@ -1,0 +1,21 @@
+{
+  "name": "vivacanvas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A visual practice viva on packet loss",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

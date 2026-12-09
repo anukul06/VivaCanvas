@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>When packets go missing · VivaCanvas</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./"
+          ><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span
+          >VivaCanvas</a
+        ><span class="course">Computer Networks</span>
+        <nav aria-label="Lesson progress">
+          <ol id="steps">
+            <li aria-current="step">Explain</li>
+            <li>Retry</li>
+            <li>Review</li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow">
+          <span class="tiny-grid" aria-hidden="true">▦</span> PRACTICE VIVA
+        </p>
+        <h1 id="title">When packets go missing</h1>
+        <p>
+          Trace a delivery problem through the OSI model and explain your
+          reasoning.
+        </p>
+      </div>
+      <div class="layout">
+        <section class="panel diagram" aria-labelledby="model">
+          <div class="panelhead">
+            <p class="eyebrow">VISUAL REFERENCE</p>
+            <h2 id="model">The OSI model</h2>
+          </div>
+          <div class="plate">
+            <ol id="layers" reversed start="7" aria-label="OSI layers"></ol>
+          </div>
+          <div class="legend">
+            <span aria-hidden="true"></span>
+            <span id="legend">All seven layers shown</span>
+          </div>
+        </section>
+        <section class="panel work" aria-labelledby="worktitle">
+          <div class="panelhead">
+            <p class="eyebrow" id="phase">ATTEMPT 01</p>
+            <h2 id="worktitle" tabindex="-1">Explain your thinking</h2>
+          </div>
+          <div id="content"></div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
