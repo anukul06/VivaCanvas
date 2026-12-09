@@ -2,12 +2,19 @@ import express from "express";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { lesson, feedback } from "./lesson.js";
 
+import { api } from "./lib/routes.js";
+try {
+  process.loadEnvFile();
+} catch (e) {
+  if (e.code !== "ENOENT") throw e;
+}
 export const app = express();
 app.disable("x-powered-by");
 app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
 });
+app.use("/api", api);
 app.get("/api/lesson", (_req, res) => res.json(lesson));
 app.post("/api/feedback", express.json({ limit: "16kb" }), (req, res) => {
   const { lessonId, answer, attempt } = req.body ?? {};
@@ -18,12 +25,10 @@ app.post("/api/feedback", express.json({ limit: "16kb" }), (req, res) => {
     !answer.trim() ||
     answer.length > 1000
   ) {
-    return res
-      .status(400)
-      .json({
-        error:
-          "Use the current lesson, attempt 1 or 2, and an answer of 1–1,000 characters.",
-      });
+    return res.status(400).json({
+      error:
+        "Use the current lesson, attempt 1 or 2, and an answer of 1–1,000 characters.",
+    });
   }
   res.json(feedback(answer, attempt));
 });

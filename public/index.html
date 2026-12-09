@@ -3,61 +3,154 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf9f6" />
-    <title>When packets go missing · VivaCanvas</title>
+    <meta name="theme-color" content="#f7f7ef" />
+    <title>VivaCanvas · Learning workspace</title>
     <link rel="stylesheet" href="/style.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
+    <a class="skip" href="#question" data-t="skip">Skip to question</a>
     <header>
       <div class="bar">
-        <a class="brand" href="./"
-          ><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span
-          >VivaCanvas</a
-        ><span class="course">Computer Networks</span>
-        <nav aria-label="Lesson progress">
-          <ol id="steps">
-            <li aria-current="step">Explain</li>
-            <li>Retry</li>
-            <li>Review</li>
-          </ol>
-        </nav>
+        <a href="/" class="brand"
+          ><span class="mark" aria-hidden="true">◧</span>VivaCanvas</a
+        >
+        <div class="tools">
+          <label
+            ><span class="sr" data-t="interface">Interface language</span
+            ><select id="ui">
+              <option value="en">English</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+            </select></label
+          ><button id="size" type="button" aria-pressed="false">A+</button
+          ><button id="library" type="button" data-t="saved">
+            Saved answers
+          </button>
+        </div>
       </div>
     </header>
     <main>
-      <div class="intro">
-        <p class="eyebrow">
-          <span class="tiny-grid" aria-hidden="true">▦</span> PRACTICE VIVA
-        </p>
-        <h1 id="title">When packets go missing</h1>
-        <p>
-          Trace a delivery problem through the OSI model and explain your
-          reasoning.
-        </p>
-      </div>
-      <div class="layout">
-        <section class="panel diagram" aria-labelledby="model">
-          <div class="panelhead">
-            <p class="eyebrow">VISUAL REFERENCE</p>
-            <h2 id="model">The OSI model</h2>
-          </div>
-          <div class="plate">
-            <ol id="layers" reversed start="7" aria-label="OSI layers"></ol>
-          </div>
-          <div class="legend">
-            <span aria-hidden="true"></span>
-            <span id="legend">All seven layers shown</span>
-          </div>
+      <p class="overline" data-t="workspace">LEARNING WORKSPACE</p>
+      <h1 data-t="headline">What are you learning?</h1>
+      <p class="intro" data-t="intro">
+        Bring a question or your class notes. Read, listen, or explore the
+        answer visually.
+      </p>
+      <div class="grid">
+        <section class="card compose">
+          <form id="task">
+            <fieldset id="fields">
+              <legend class="sr" data-t="workspace">Learning workspace</legend>
+              <label class="fieldtitle" for="question" data-t="question"
+                >Ask a question or enter a topic</label
+              >
+              <p class="help" id="optional" data-t="optional">
+                Optional when you add notes.
+              </p>
+              <textarea
+                id="question"
+                maxlength="1500"
+                aria-describedby="optional"
+              ></textarea>
+              <button
+                type="button"
+                id="mic"
+                class="link"
+                aria-describedby="mic-info"
+              ></button
+              ><span class="sr" data-t="speechPrivacy" id="mic-info"></span>
+              <details id="notes">
+                <summary data-t="add">Add notes</summary>
+                <p class="help" data-t="limits">
+                  PDF, JPG or PNG · Up to 8 MB, 8 pages, 20 megapixels and
+                  16,000 extracted characters.
+                </p>
+                <label for="file" data-t="file"
+                  >Choose a document or photo</label
+                ><input
+                  id="file"
+                  type="file"
+                  accept="application/pdf,image/jpeg,image/png"
+                /><label for="paste" data-t="paste">Or paste notes</label
+                ><textarea id="paste" maxlength="16000" rows="3"></textarea>
+                <p class="help" data-t="privacy">
+                  Files are read on the app server and discarded after
+                  extraction. Extracted text, your question and recent turns go
+                  to the configured model. Save an answer only if you want it on
+                  this device.
+                </p>
+              </details>
+              <details id="edit" hidden>
+                <summary data-t="edit">Read or correct my notes</summary>
+                <div id="pages"></div>
+              </details>
+              <div class="preferences">
+                <label
+                  ><span data-t="language">Answer language</span
+                  ><select id="language">
+                    <option value="en">English</option>
+                    <option value="hi" lang="hi">हिन्दी</option>
+                  </select></label
+                ><label
+                  ><span data-t="level">Reading level</span
+                  ><select id="level">
+                    <option value="simple" data-t="simple">Simple</option>
+                    <option value="standard" data-t="standard">Standard</option>
+                  </select></label
+                >
+              </div>
+              <div class="submitrow">
+                <button class="primary" id="submit" data-t="get">
+                  Get answer</button
+                ><button type="button" id="new" class="link" data-t="new">
+                  New task
+                </button>
+              </div>
+            </fieldset>
+          </form>
         </section>
-        <section class="panel work" aria-labelledby="worktitle">
-          <div class="panelhead">
-            <p class="eyebrow" id="phase">ATTEMPT 01</p>
-            <h2 id="worktitle" tabindex="-1">Explain your thinking</h2>
+        <aside class="card preview">
+          <div class="paper">
+            <svg viewBox="0 0 320 150" aria-hidden="true">
+              <ellipse
+                cx="160"
+                cy="78"
+                rx="123"
+                ry="38"
+                fill="none"
+                stroke="#829c86"
+                stroke-width="1.5"
+                stroke-dasharray="4 5"
+              />
+              <g stroke="#926216" stroke-width="2">
+                <circle cx="160" cy="78" r="23" fill="#efb64e" />
+                <path
+                  d="M160 45v-9m0 84v-9m-32-33h-9m82 0h-9m-55-23-7-7m61 61-7-7m0-47 7-7m-61 61 7-7"
+                />
+              </g>
+              <g fill="#99bcad" stroke="#355749" stroke-width="2">
+                <circle cx="39" cy="78" r="17" />
+                <circle cx="281" cy="78" r="17" />
+                <path d="m30 100 18-44m224 44 18-44" />
+                <path d="m24 72 30 12m212-12 30 12" />
+              </g>
+            </svg>
           </div>
-          <div id="content"></div>
-          <p id="status" role="status" aria-live="polite"></p>
-        </section>
+          <div class="previewcopy">
+            <p class="overline" data-t="samplelabel">SAMPLE LESSON</p>
+            <h2 data-t="seasons">Why do the seasons change?</h2>
+            <p data-t="sampleintro">
+              Explore Earth’s tilt with a diagram and a text description.
+            </p>
+            <button class="secondary" id="sample" data-t="sample">
+              Open sample lesson
+            </button>
+          </div>
+        </aside>
       </div>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <section id="result" class="card output" hidden></section>
+      <section id="shelf" class="card output" hidden></section>
     </main>
   </body>
 </html>

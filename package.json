@@ -2,20 +2,29 @@
   "name": "vivacanvas",
   "version": "1.0.0",
   "private": true,
-  "description": "A visual practice viva on packet loss",
+  "description": "Accessible notes-to-answer and topic-to-visual learning workspace",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "test:browser": "node scripts/browser-check.js"
+    "test:browser": "node scripts/browser-check.js && node scripts/workspace-check.js",
+    "test:live": "node scripts/live-check.js"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "@napi-rs/canvas": "^1.2.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "express": "^5.3.0",
+    "image-size": "^2.3.0",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "playwright-core": "^1.65.2"
   }
 }

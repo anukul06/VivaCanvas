@@ -15,7 +15,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("http://127.0.0.1:" + server.address().port);
+    await page.goto("http://127.0.0.1:" + server.address().port + "/viva/");
     const sample = page.getByRole("button", { name: "Load sample answer" });
     const check = page.getByRole("button", { name: "Check my explanation" });
     const input = page.getByRole("textbox");
