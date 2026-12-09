@@ -9,6 +9,7 @@ try {
   if (e.code !== "ENOENT") throw e;
 }
 export const app = express();
+export default app;
 app.disable("x-powered-by");
 app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
