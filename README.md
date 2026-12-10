@@ -1,6 +1,6 @@
 # VivaCanvas
 
-An accessible bilingual learning workspace. Upload a worksheet, photograph or scan, paste notes, or enter a topic. The app reads the pages, asks a real language model for an explanation, checks its quotations against the extracted text, and renders a direct answer with optional steps, sources, speech and a teaching visual.
+VivaCanvas is an accessible bilingual learning notebook. Create one note per subject, keep resources on the left, ask questions in the centre, and collect flash notes, visual explanations and cited passages on the right. Upload a worksheet, photograph or scan, paste notes, or enter a topic. The app grounds answers in the material you add and keeps your notes in the browser so you can return to them later.
 
 ## Run
 
@@ -11,7 +11,7 @@ npm ci
 npm start
 ```
 
-Open http://localhost:3000. **Open sample lesson** works without a provider and is explicitly labeled. Arbitrary questions require a configured model. The original computer networks practice lesson remains at [/viva/](http://localhost:3000/viva/).
+Open http://localhost:3000. Choose **Create new note**, give it a subject name, and add a PDF, image, or pasted text from the left panel. Ask a question in the centre and choose **Get answer**. The right panel collects study aids from the latest answer. **Why do the seasons change?** is available as a prepared sample note; it does not require a model provider. Arbitrary questions require a configured model. The original computer networks practice lesson remains at [/viva/](http://localhost:3000/viva/).
 
 ### Enable live generation
 
@@ -41,10 +41,10 @@ For Node hosting, use `npm ci --omit=dev` as the build command and `npm start` a
 
 | Time    | Action                                                                                                                                                            |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0–25 s  | Choose **Add notes** and select `demo/worksheet-120.pdf`. Ask “What is the answer to question 2?” and choose **Get answer**.                                      |
-| 25–45 s | Read the direct answer, 15 m/s. Choose **Read answer, steps and sources**. Stop playback and activate **Page 2** to reach the worksheet text.                     |
-| 45–70 s | Choose **New task**. Ask “Why do the seasons change?” Open **Show a visual**, then **Describe this visual**. Compare June and December and the two parallel axes. |
-| 70–90 s | Choose **Ask a follow-up** and ask “Explain that in simpler Hindi.” Read or listen to the answer. Save it for offline reading.                                    |
+| 0–20 s  | Choose **Create new note**, name it “Physics”, and use **Paste notes** or upload `demo/worksheet-120.pdf` in the Resources panel. |
+| 20–45 s | Ask “What is the answer to question 2?” and choose **Get answer**. Read the answer and inspect the flash notes, visual explanation and sources on the right. |
+| 45–70 s | Return to **My notes**, reopen the note, and ask a follow-up in English or Hindi. The note and its resources remain available in this browser. |
+| 70–90 s | Open the prepared **Why do the seasons change?** note to see the visual-learning flow without configuring a model. |
 
 Model and OCR latency vary by device. To test grounding, repeat with `worksheet-160.pdf` for 20 m/s. Use `covered-time.jpg` with no question, then supply “The time is 8 seconds.” The Hindi course excerpt, attribution, task and expected answer are in [demo/SOURCES.md](demo/SOURCES.md).
 

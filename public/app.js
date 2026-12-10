@@ -22,10 +22,12 @@ let pages = [],
   current = null,
   sourceFile = null,
   pasted = "",
+  activeNote = null,
   busy = false,
   speed = 1,
   activeSpeech = null;
 const storageKey = "vivacanvas.offline.v1";
+const notesKey = "vivacanvas.notes.v1";
 const speech = window.speechSynthesis;
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 const langOf = (text) => (/[\u0900-\u097f]/.test(text) ? "hi" : "en");
@@ -36,6 +38,7 @@ function localize() {
     .querySelectorAll("[data-t]")
     .forEach((n) => (n.textContent = t(n.dataset.t)));
   $("size").setAttribute("aria-label", "A+ · " + t("sizeLabel"));
+  document.querySelectorAll("[data-t-placeholder]").forEach((n) => (n.placeholder = t(n.dataset.tPlaceholder)));
   $("question").placeholder = t("placeholder");
   $("mic").textContent = t(Rec ? "mic" : "micOff");
   $("mic").disabled = !Rec;
@@ -44,6 +47,7 @@ function localize() {
   drawPages();
   if (current) drawAnswer(false);
   if (!$("shelf").hidden) showSaved(false);
+  renderNotes();
 }
 $("ui").onchange = () => {
   status("");
@@ -70,6 +74,8 @@ function reset() {
   $("edit").open = false;
   $("result").hidden = true;
   $("shelf").hidden = true;
+  $("chatEmpty").hidden = false;
+  renderTools(null);
   drawPages();
 }
 $("new").onclick = () => {
@@ -114,6 +120,7 @@ function drawPages() {
       ),
     );
   }
+  renderResources();
 }
 function sourceChanged() {
   sourceFile = null;
@@ -126,6 +133,15 @@ function sourceChanged() {
 }
 $("file").onchange = sourceChanged;
 $("paste").oninput = sourceChanged;
+$("attachPaste").onclick = () => {
+  const text = $("paste").value.trim();
+  if (!text) return;
+  pages = [{ page: 1, text, method: "text" }];
+  pasted = text;
+  $("pasteResource").open = false;
+  drawPages();
+  status(t("attached"));
+};
 async function readFile(file) {
   if (file.size > 8 * 1024 * 1024) throw Error("size");
   status(t("extracting"));
@@ -162,7 +178,7 @@ async function readFile(file) {
 function setBusy(value) {
   busy = value;
   $("fields").disabled = value;
-  for (const id of ["ui", "library", "sample"]) $(id).disabled = value;
+  for (const id of ["ui", "backHome", "newNote"]) if ($(id)) $(id).disabled = value;
   $("result").inert = value;
   $("shelf").inert = value;
 }
@@ -236,6 +252,7 @@ async function submit(event) {
           .slice(0, 1500),
       },
     ].slice(-6);
+    persistNote();
     drawAnswer();
     status(
       t(
@@ -369,6 +386,8 @@ function drawAnswer(focus = true) {
   const { data: a, language: lang, origin } = current,
     root = $("result");
   root.hidden = false;
+  $("chatEmpty").hidden = true;
+  renderTools(a);
   root.replaceChildren();
   const badge = node(
     "p",
@@ -520,6 +539,69 @@ function drawAnswer(focus = true) {
   }
   if (focus) heading.focus();
 }
+
+function noteStore() {
+  try { return JSON.parse(localStorage.getItem(notesKey) || "[]"); } catch { return []; }
+}
+function persistNote() {
+  if (!activeNote) return;
+  const notes = noteStore().filter((note) => note.id !== activeNote.id);
+  activeNote.updated = new Date().toISOString();
+  activeNote.resources = pages.map((p) => ({ page: p.page, text: p.text, method: p.method }));
+  activeNote.lastQuestion = current?.question || activeNote.lastQuestion || "";
+  localStorage.setItem(notesKey, JSON.stringify([activeNote, ...notes]));
+}
+function renderNotes() {
+  const root = $("noteLibrary");
+  if (!root) return;
+  root.replaceChildren();
+  const notes = noteStore();
+  if (!notes.length) {
+    const empty = node("div", undefined, "library-empty");
+    empty.append(node("div", "✦", "empty-orb"), node("h2", t("noNotes")), node("p", t("noNotesBody")), btn(t("createNote"), () => openNote(null), "primary"));
+    root.append(empty);
+    const sample = node("article", undefined, "note-card sample-note");
+    sample.append(node("div", "SAMPLE NOTE", "note-tag"), node("h2", t("seasons")), node("p", t("sampleintro")), node("small", t("prepared")));
+    sample.onclick = () => openNote("sample-seasons"); sample.tabIndex = 0; sample.onkeydown = (e) => { if (e.key === "Enter") openNote("sample-seasons"); };
+    root.append(sample); return;
+  }
+  notes.forEach((note) => {
+    const card = node("article", undefined, "note-card");
+    const top = node("div", undefined, "note-card-top"); top.append(node("span", "NOTE", "note-tag"), node("span", `${note.resources?.length || 0} ${t("resourcesSmall")}`, "note-meta"));
+    card.append(top, node("h2", note.title), node("p", note.lastQuestion || t("freshNote")), node("small", note.updated ? new Date(note.updated).toLocaleDateString() : t("newNoteLabel")));
+    card.onclick = () => openNote(note.id); card.tabIndex = 0; card.onkeydown = (e) => { if (e.key === "Enter") openNote(note.id); };
+    root.append(card);
+  });
+}
+function renderResources() {
+  const root = $("resourceList"); if (!root) return;
+  root.replaceChildren(); $("resourceCount").textContent = String(pages.length);
+  if (!pages.length) { root.append(node("p", t("noResources"), "muted")); return; }
+  pages.forEach((p) => { const item = node("button", undefined, "resource-item"); item.type = "button"; item.append(node("span", p.method === "ocr" ? "▧" : "▤", "resource-icon"), node("span", `${t("page")} ${p.page}`, "resource-name"), node("span", p.method === "ocr" ? "OCR" : "TEXT", "resource-type")); item.onclick = () => { $("edit").hidden = false; $("edit").open = true; $("page-" + p.page)?.focus(); }; root.append(item); });
+}
+function renderTools(answer) {
+  if (!$("toolsContent")) return;
+  $("toolsEmpty").hidden = Boolean(answer); $("toolsContent").hidden = !answer;
+  if (!answer) return;
+  $("flashNotes").replaceChildren();
+  const flash = answer.steps?.length ? answer.steps.slice(0, 3) : [answer.answer];
+  flash.forEach((line) => $("flashNotes").append(node("p", line, "flash-line")));
+  $("visualNotes").replaceChildren(node("p", answer.visual?.description || t("visualEmpty"), "muted"));
+  $("sourceNotes").replaceChildren();
+  (answer.refs || []).forEach((ref) => $("sourceNotes").append(node("blockquote", `${t("page")} ${ref.page}\n${ref.quote}`)));
+  if (!answer.refs?.length) $("sourceNotes").append(node("p", t("sourceEmpty"), "muted"));
+}
+function openNote(id) {
+  const note = id === "sample-seasons" ? { id, title: t("seasons"), resources: [], updated: new Date().toISOString(), sample: true } : noteStore().find((item) => item.id === id);
+  activeNote = note || { id: crypto.randomUUID(), title: t("newNoteLabel"), resources: [], updated: new Date().toISOString() };
+  pages = (activeNote.resources || []).map((p) => ({ ...p })); history = []; current = null; sourceFile = null; pasted = pages[0]?.method === "text" ? pages[0].text : "";
+  $("homeView").hidden = true; $("workspaceView").hidden = false; $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; $("chatEmpty").hidden = false; $("result").hidden = true; drawPages(); renderTools(null); if (activeNote.sample) { $("question").value = t("seasons"); } $("question").focus();
+}
+function goHome() { persistNote(); $("workspaceView").hidden = true; $("homeView").hidden = false; $("workspaceLabel").textContent = t("libraryTitle"); renderNotes(); }
+$("newNote").onclick = () => openNote(null);
+$("backHome").onclick = goHome;
+$("renameNote").onclick = () => { const title = window.prompt(t("renamePrompt"), activeNote?.title || t("newNoteLabel")); if (title?.trim()) { activeNote.title = title.trim(); $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; persistNote(); } };
+document.querySelectorAll(".suggestion").forEach((button) => button.onclick = () => { $("question").value = button.dataset.question; $("question").focus(); });
 function saveAnswer() {
   try {
     const items = storeRead(),
@@ -571,20 +653,8 @@ function showSaved(focus = true) {
   }
   if (focus) heading.focus();
 }
-$("library").onclick = () => showSaved();
-$("sample").onclick = () => {
-  reset();
-  const language = $("language").value;
-  current = {
-    data: seasons(language === "hi"),
-    origin: "prepared",
-    question: language === "hi" ? words.seasons[1] : words.seasons[0],
-    language,
-  };
-  history = [{ question: current.question, answer: current.data.answer }];
-  drawAnswer();
-  status(t("prepared"));
-};
+// Saved answers remain available inside each learning note through the browser store.
+// The sample lesson is available through a seeded note when needed.
 let recognition;
 $("mic").onclick = () => {
   if (!Rec) return;
