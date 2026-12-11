@@ -594,6 +594,14 @@ function renderResources() {
   if (!pages.length) { root.append(node("p", t("noResources"), "muted")); return; }
   pages.forEach((p) => { const item = node("button", undefined, "resource-item"); item.type = "button"; item.append(node("span", p.method === "ocr" ? "▧" : "▤", "resource-icon"), node("span", `${t("page")} ${p.page}`, "resource-name"), node("span", p.method === "ocr" ? "OCR" : "TEXT", "resource-type")); item.onclick = () => { $("edit").hidden = false; $("edit").open = true; $("page-" + p.page)?.focus(); }; root.append(item); });
 }
+function installSourcePicker() {
+  const form = $("resourceForm"); if (!form || $("sourcePicker")) return;
+  const details = document.createElement("details"); details.id = "sourcePicker"; details.className = "source-picker";
+  const summary = document.createElement("summary"); summary.innerHTML = '<span class="source-picker-icon" aria-hidden="true">☷</span><span>' + t("addSource") + '</span>'; details.append(summary);
+  const options = document.createElement("div"); options.className = "source-options";
+  [["◎", "Web"], ["◆", "Google Drive"], ["↗", "Connect an app"]].forEach(([icon, label]) => { const button = document.createElement("button"); button.type = "button"; button.dataset.source = label; button.innerHTML = `<span aria-hidden="true">${icon}</span><span>${label}</span>${label !== "Connect an app" ? '<span class="source-check">✓</span>' : ""}`; button.onclick = () => status(label === "Connect an app" ? "App connections will be available when an account is connected." : `${label} source selection is ready for connection.`); options.append(button); });
+  details.append(options); form.prepend(details);
+}
 function renderTools(answer) {
   if (!$("toolsContent")) return;
   $("toolsEmpty").hidden = Boolean(answer); $("toolsContent").hidden = !answer;
@@ -728,6 +736,7 @@ $("mic").onclick = async () => {
 };
 window.addEventListener("offline", () => status(t("offline")));
 localize();
+installSourcePicker();
 if (!navigator.onLine) status(t("offline"));
 speech?.getVoices();
 if (speech) speech.onvoiceschanged = () => speech.getVoices();

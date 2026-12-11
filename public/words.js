@@ -1,6 +1,7 @@
 export const words = {
   home: ["My notes", "मेरे नोट्स"],
   community: ["Community", "समुदाय"],
+  addSource: ["Add a source", "स्रोत जोड़ें"],
   chatOption: ["Chat", "चैट"],
   communityOverline: ["LEARN TOGETHER", "साथ सीखें"],
   communityTitle: ["Community notebooks", "समुदाय की नोटबुक"],

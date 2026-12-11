@@ -397,6 +397,7 @@ html{background:#0b0c0f}body{min-height:100vh;background:#0b0c0f}main{min-height
 #status:not(:empty){background:#182527;color:#c7e8e5;border-inline-start-color:#58c7c2}
 .composer-actions select,.tools select{background:#181a20;color:#eef2f4;border-color:#3b414b}
 #mic{display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid #3b6668;border-radius:50%;background:#182527;color:#9de4df;text-decoration:none;font-size:1.15rem;padding:0}#mic:hover{background:#213437}#mic:disabled{opacity:.55;cursor:not-allowed}
+.source-picker{margin-bottom:.8rem;border:1px solid #30343d;border-radius:.75rem;background:#15171c}.source-picker summary{display:flex;align-items:center;gap:.55rem;padding:.75rem .85rem;color:#dce9e8;cursor:pointer}.source-picker-icon{color:#8edbd7;font-size:1.1rem}.source-options{padding:.2rem .45rem .5rem;border-top:1px solid #2d3038}.source-options button{width:100%;display:flex;align-items:center;gap:.7rem;border:0;border-radius:.5rem;background:transparent;color:#d9dde6;padding:.7rem .5rem;text-align:start}.source-options button:hover{background:#213437}.source-options button span:nth-child(2){flex:1}.source-check{color:#8edbd7;font-weight:800}
 @media (max-width: 400px) {
   .bar {
     gap: 0.4rem;
