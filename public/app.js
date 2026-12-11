@@ -571,19 +571,32 @@ function renderNotes() {
   });
 }
 const communityNotes = [
-  { name: "Aarav", subject: "Operating Systems", detail: "I learn with tiny diagrams and explain each process aloud.", tag: "Study method" },
-  { name: "Meera", subject: "Biology basics", detail: "Short Hindi summaries helped me remember the difficult words.", tag: "Hindi learning" },
-  { name: "Kabir", subject: "Algorithms", detail: "I turn every chapter into three flashcards and one practice question.", tag: "Exam prep" },
+  { name: "Aarav", email: "aarav.study@example.com", subject: "How do I solve this ML algorithm?", detail: "I am stuck on choosing the right distance metric. Can someone explain the intuition with a small example?", tag: "Machine learning", comments: ["Try drawing the points first, then compare Euclidean and cosine distance."] },
+  { name: "Meera", email: "meera.learns@example.com", subject: "How I learn biology in Hindi", detail: "Short Hindi summaries helped me remember difficult words. Sharing my three-step revision method.", tag: "Hindi learning", comments: [] },
+  { name: "Kabir", email: "kabir.codes@example.com", subject: "Three flashcards for algorithms", detail: "I turn every chapter into three flashcards and one practice question. What is working for you?", tag: "Exam prep", comments: [] },
 ];
+function openCommunityPost(item) {
+  $("communityGrid").hidden = true; $("communityChat").hidden = true; $("communityTitle").textContent = item.subject;
+  let detail = $("communityDetail");
+  if (!detail) { detail = document.createElement("article"); detail.id = "communityDetail"; detail.className = "community-detail"; $("communityView").append(detail); }
+  detail.hidden = false; detail.replaceChildren();
+  const back = btn("← " + t("community"), () => { detail.hidden = true; $("communityGrid").hidden = false; $("communityTitle").textContent = t("communityTitle"); }, "quiet");
+  const identity = node("p", `${item.name} · ${item.email}`, "community-email");
+  const comments = node("div", undefined, "community-comments");
+  item.comments.forEach((comment) => comments.append(node("p", comment, "community-comment")));
+  const form = document.createElement("form"); form.className = "comment-form"; form.innerHTML = '<textarea required maxlength="500" placeholder="Add a helpful reply..."></textarea><button class="primary" type="submit">Reply</button>';
+  form.onsubmit = (event) => { event.preventDefault(); const text = form.querySelector("textarea").value.trim(); if (!text) return; item.comments.push(text); comments.append(node("p", text, "community-comment")); form.reset(); };
+  detail.append(back, node("span", item.tag, "note-tag"), node("h2", item.subject), identity, node("p", item.detail, "community-post-body"), node("h3", "Discussion"), comments, form);
+}
 function renderCommunity(filter = $("communitySearch")?.value || "") {
   const root = $("communityGrid"); if (!root) return;
   root.replaceChildren();
   const query = filter.trim().toLowerCase();
   communityNotes.filter((item) => !query || `${item.name} ${item.subject} ${item.detail}`.toLowerCase().includes(query)).forEach((item) => {
-    const card = node("article", undefined, "community-card");
+    const card = node("article", undefined, "community-card"); card.onclick = () => openCommunityPost(item); card.tabIndex = 0; card.onkeydown = (event) => { if (event.key === "Enter") openCommunityPost(item); };
     card.append(node("div", item.name.slice(0, 1), "avatar"), node("span", item.tag, "note-tag"), node("h2", item.subject), node("p", item.detail));
     const row = node("div", undefined, "community-card-actions");
-    row.append(node("small", `${item.name} · student notebook`), btn(t("chatOption"), () => { $("communityChat").hidden = false; }, "quiet"));
+    row.append(node("small", `${item.name} · ${item.email}`), btn(t("chatOption"), (event) => { event.stopPropagation(); $("communityChat").hidden = false; }, "quiet"));
     card.append(row); root.append(card);
   });
   if (!root.children.length) root.append(node("p", "No community notebooks match that search.", "muted"));
