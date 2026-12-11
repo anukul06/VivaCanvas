@@ -451,3 +451,4 @@ button:hover, select:hover { background:#213437; color:#ffffff; }
 .sequence li { background:#1b292b; color:#eef2f4; border-inline-start-color:#58c7c2; }
 .source-editor textarea, .resources-panel textarea { background:#181a20; color:#eef2f4; border-color:#3b414b; }
 .visual-video { display:block; width:100%; max-height:15rem; margin:.85rem 0 .25rem; border:1px solid #30343d; border-radius:.7rem; background:#050607; }
+.flash-card{margin:.6rem 0;border:1px solid #30343d;border-radius:.65rem;background:#111315;padding:.7rem .8rem}.flash-card summary{color:#9de4df;font-weight:700;cursor:pointer}.flash-card-answer{margin:.65rem 0 0;color:#eef2f4;line-height:1.45;font-size:.86rem}

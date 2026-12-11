@@ -646,7 +646,13 @@ function renderTools(answer) {
   if (!answer) return;
   $("flashNotes").replaceChildren();
   const flash = answer.steps?.length ? answer.steps.slice(0, 3) : [answer.answer];
-  flash.forEach((line) => $("flashNotes").append(node("p", line, "flash-line")));
+  flash.forEach((line, index) => {
+    const card = document.createElement("details");
+    card.className = "flash-card";
+    card.append(node("summary", `Flash card ${index + 1}`));
+    card.append(node("p", line, "flash-card-answer"));
+    $("flashNotes").append(card);
+  });
   $("visualNotes").replaceChildren(
     node("p", answer.visual?.description || t("visualEmpty"), "muted"),
     $("visualVideo"),
