@@ -133,7 +133,22 @@ function sourceChanged() {
   $("result").hidden = true;
   drawPages();
 }
-$("file").onchange = sourceChanged;
+$("file").onchange = async () => {
+  const file = $("file").files?.[0];
+  if (!file) return;
+  sourceChanged();
+  try {
+    setBusy(true);
+    pages = await readFile(file);
+    sourceFile = file;
+    drawPages();
+    status(`${file.name} added · ${pages.length} ${pages.length === 1 ? "page" : "pages"}.`);
+  } catch (e) {
+    status(t(words[e.message] ? e.message : "unreadable"));
+  } finally {
+    setBusy(false);
+  }
+};
 $("paste").oninput = sourceChanged;
 $("attachPaste").onclick = () => {
   const text = $("paste").value.trim();
