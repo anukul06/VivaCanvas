@@ -454,6 +454,9 @@ button:hover, select:hover { background:#213437; color:#ffffff; }
 .flash-card{margin:.6rem 0;border:1px solid #30343d;border-radius:.65rem;background:#111315;padding:.7rem .8rem}.flash-card summary{color:#9de4df;font-weight:700;cursor:pointer}.flash-card-answer{margin:.65rem 0 0;color:#eef2f4;line-height:1.45;font-size:.86rem}
 .talk-answer{display:inline-flex;margin:.25rem 0 .8rem;border:1px solid #3b6668;border-radius:.55rem;padding:.55rem .75rem;background:#182527;color:#9de4df;font-weight:700}.talk-answer:hover{background:#213437}
 .answer-detail{margin:.2rem 0 1rem;color:#a9adb8;line-height:1.6;font-size:1rem}
-.chat-result .direct{white-space:normal;display:block;line-height:1.6;max-width:66ch}
+.chat-result .direct{white-space:normal;display:block;line-height:1.7;max-width:72ch;font-size:1.12rem}
 /* Notebook-style conversation layout: open center canvas with a floating composer. */
 .chat-panel{background:#0b0c0f;border-color:#202326}.chat-heading{background:#0b0c0f}.chat-result{background:#0b0c0f;padding:1.6rem 2rem}.chat-composer{background:#0b0c0f;border-top:0;padding:1rem 1.5rem 1.35rem}.chat-composer fieldset{border:1px solid #30343d;border-radius:1.2rem;background:#111315;padding:1rem 1.1rem}.chat-composer textarea{background:transparent;border:0;min-height:4.8rem;resize:vertical}.chat-composer textarea:focus{outline:0}.composer-row{margin-top:.4rem}.chat-empty{background:#0b0c0f}
+.notebook-grid{grid-template-columns:minmax(210px,.72fr) minmax(560px,2.5fr) minmax(245px,.9fr);gap:1.25rem}.chat-result h2{font-size:2rem}.chat-result .answer-detail{max-width:68ch;font-size:1rem}.chat-result details{max-width:72ch}
+@media(max-width:1050px){.notebook-grid{grid-template-columns:210px minmax(0,1fr)}.tools-panel{grid-column:1/-1}}
+@media(max-width:740px){.notebook-grid{display:flex;flex-direction:column}.chat-panel{order:1;width:100%}.resources-panel{order:2;width:100%}.tools-panel{order:3;width:100%}}
