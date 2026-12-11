@@ -418,12 +418,7 @@ function drawAnswer(focus = true) {
   direct.lang = lang;
   const detailParagraph = a.knowledge || a.example ? node("p", a.knowledge || a.example, "answer-detail") : null;
   if (detailParagraph) detailParagraph.lang = lang;
-  root.append(
-    badge,
-    heading,
-    direct,
-    ...(detailParagraph ? [detailParagraph] : []),
-  );
+  root.append(direct, ...(detailParagraph ? [detailParagraph] : []));
   // Keep generated answers focused like ChatGPT: prose first, visuals only when useful.
   if (a.visual?.kind && a.visual.kind !== "none") root.append(renderVisual(a.visual, lang));
   if (focus) heading.focus();
