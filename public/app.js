@@ -576,7 +576,8 @@ function renderNotes() {
     const sample = node("article", undefined, "note-card sample-note");
     sample.append(node("div", "SAMPLE NOTE", "note-tag"), node("h2", t("seasons")), node("p", t("sampleintro")), node("small", t("prepared")));
     sample.onclick = () => openNote("sample-seasons"); sample.tabIndex = 0; sample.onkeydown = (e) => { if (e.key === "Enter") openNote("sample-seasons"); };
-    root.append(sample); return;
+    root.append(sample);
+    [{ id: "demo-science", title: "Class 10 Science", question: "Explain reflection and refraction with an example.", detail: "Light, electricity and chemical reactions · 3 prepared pages" }, { id: "demo-ml", title: "Machine Learning Basics", question: "What is the difference between supervised and unsupervised learning?", detail: "Features, labels and model evaluation · 3 prepared pages" }].forEach((demo) => { const card = node("article", undefined, "note-card demo-note"); card.append(node("div", "DEMO MODULE", "note-tag"), node("h2", demo.title), node("p", demo.detail), node("small", demo.question)); card.onclick = () => openNote(demo.id); card.tabIndex = 0; card.onkeydown = (e) => { if (e.key === "Enter") openNote(demo.id); }; root.append(card); }); return;
   }
   notes.forEach((note) => {
     const card = node("article", undefined, "note-card");
@@ -652,10 +653,12 @@ function renderTools(answer) {
   if (!answer.refs?.length) $("sourceNotes").append(node("p", t("sourceEmpty"), "muted"));
 }
 function openNote(id) {
-  const note = id === "sample-seasons" ? { id, title: t("seasons"), resources: [], updated: new Date().toISOString(), sample: true } : noteStore().find((item) => item.id === id);
+  const demoScience = [{ page: 1, text: "Class 10 Science — Light\nReflection happens when light bounces from a surface. The angle of incidence equals the angle of reflection.", method: "text" }, { page: 2, text: "Class 10 Science — Electricity\nCurrent is the flow of electric charge. Ohm's law relates voltage, current and resistance: V = I × R.", method: "text" }, { page: 3, text: "Class 10 Science — Chemical reactions\nA chemical reaction forms new substances. Look for a colour change, gas, temperature change or precipitate.", method: "text" }];
+  const demoMl = [{ page: 1, text: "Machine Learning Basics — Features and labels\nA feature is an input used by a model. A label is the outcome the model learns to predict.", method: "text" }, { page: 2, text: "Machine Learning Basics — Learning types\nSupervised learning uses labelled examples. Unsupervised learning finds patterns in data without labels.", method: "text" }, { page: 3, text: "Machine Learning Basics — Evaluation\nUse a validation set to check generalisation. Accuracy, precision and recall measure different kinds of performance.", method: "text" }];
+  const note = id === "sample-seasons" ? { id, title: t("seasons"), resources: [], updated: new Date().toISOString(), sample: true } : id === "demo-science" ? { id, title: "Class 10 Science", resources: demoScience, updated: new Date().toISOString(), demo: true, lastQuestion: "Explain reflection and refraction with an example." } : id === "demo-ml" ? { id, title: "Machine Learning Basics", resources: demoMl, updated: new Date().toISOString(), demo: true, lastQuestion: "What is the difference between supervised and unsupervised learning?" } : noteStore().find((item) => item.id === id);
   activeNote = note || { id: crypto.randomUUID(), title: t("newNoteLabel"), resources: [], updated: new Date().toISOString() };
   pages = (activeNote.resources || []).map((p) => ({ ...p })); history = []; current = null; sourceFile = null; pasted = pages[0]?.method === "text" ? pages[0].text : "";
-  $("homeView").hidden = true; $("workspaceView").hidden = false; $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; $("chatEmpty").hidden = false; $("result").hidden = true; drawPages(); renderTools(null); if (activeNote.sample) { $("question").value = t("seasons"); } $("question").focus();
+  $("homeView").hidden = true; $("workspaceView").hidden = false; $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; $("chatEmpty").hidden = false; $("result").hidden = true; drawPages(); renderTools(null); if (activeNote.sample) $("question").value = t("seasons"); else if (activeNote.demo) $("question").value = activeNote.lastQuestion; $("question").focus();
 }
 function goHome() { persistNote(); $("workspaceView").hidden = true; $("homeView").hidden = false; $("workspaceLabel").textContent = t("libraryTitle"); renderNotes(); }
 $("newNote").onclick = () => openNote(null);
