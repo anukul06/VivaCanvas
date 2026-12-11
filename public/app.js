@@ -722,39 +722,46 @@ function showSaved(focus = true) {
 }
 // Saved answers remain available inside each learning note through the browser store.
 // The sample lesson is available through a seeded note when needed.
-let recognition;
+let recognition, recorder, recorderStream, audioChunks = [];
 $("mic").onclick = async () => {
-  if (recognition) {
-    recognition.stop();
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
     return;
   }
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw Error("unsupported");
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    stream.getTracks().forEach((track) => track.stop());
+    recorderStream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch {
     status(t("micError"));
     $("question").focus();
     return;
   }
-  if (!Rec) {
-    status(t("micOff"));
+  if (window.MediaRecorder) {
+    audioChunks = [];
+    recorder = new MediaRecorder(recorderStream);
+    recorder.ondataavailable = (event) => event.data.size && audioChunks.push(event.data);
+    recorder.onstop = async () => {
+      recorderStream?.getTracks().forEach((track) => track.stop());
+      const blob = new Blob(audioChunks, { type: recorder.mimeType || "audio/webm" });
+      status("Transcribing your question…");
+      try { const response = await fetch("/api/speech-to-text", { method: "POST", headers: { "Content-Type": blob.type }, body: blob }); const data = await response.json(); if (!response.ok || !data.text) throw Error("speech"); const area = $("question"); area.value = (area.value + " " + data.text).trim().slice(0, 1500); status(t("transcript")); area.focus(); } catch { status(t("micError")); }
+      recorder = null;
+      $("submit").disabled = false;
+      $("mic").innerHTML = `<span aria-hidden="true">🎙</span>`;
+      $("mic").setAttribute("aria-label", t("mic"));
+    };
+    recorder.start();
+    $("submit").disabled = true;
+    $("mic").innerHTML = `<span aria-hidden="true">■</span>`;
+    $("mic").setAttribute("aria-label", t("stop"));
+    status(t("listening"));
     return;
   }
+  if (!Rec) { status(t("micOff")); return; }
   recognition = new Rec();
   recognition.lang = $("language").value === "hi" ? "hi-IN" : "en-US";
-  recognition.onresult = (e) => {
-    const area = $("question");
-    area.value = (area.value + " " + e.results[0][0].transcript)
-      .trim()
-      .slice(0, 1500);
-    status(t("transcript"));
-    area.focus();
-  };
-  recognition.onerror = () => {
-    status(t("micError"));
-    $("question").focus();
-  };
+  recognition.onresult = (e) => { const area = $("question"); area.value = (area.value + " " + e.results[0][0].transcript).trim().slice(0, 1500); status(t("transcript")); area.focus(); };
+  recognition.onerror = () => { status(t("micError")); $("question").focus(); };
   recognition.onend = () => {
     recognition = null;
     $("submit").disabled = false;
