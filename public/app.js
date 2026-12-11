@@ -418,20 +418,16 @@ function drawAnswer(focus = true) {
   direct.lang = lang;
   const detailParagraph = a.knowledge || a.example ? node("p", a.knowledge || a.example, "answer-detail") : null;
   if (detailParagraph) detailParagraph.lang = lang;
-  const talk = btn("🔊 Talk me through it", () =>
-    speakSections([
-      { text: a.answer, lang },
-      ...a.steps.map((text) => ({ text, lang })),
-    ]), "link");
-  talk.className += " talk-answer";
   root.append(
     badge,
     heading,
     direct,
     ...(detailParagraph ? [detailParagraph] : []),
-    talk,
-    listen(a.answer, lang, t("speechSection")),
   );
+  // Keep generated answers focused like ChatGPT: prose first, visuals only when useful.
+  if (a.visual?.kind && a.visual.kind !== "none") root.append(renderVisual(a.visual, lang));
+  if (focus) heading.focus();
+  return;
   if (a.mode === "clarify" && a.clarification && a.clarification !== a.answer) {
     const p = node("p", a.clarification);
     p.lang = lang;
