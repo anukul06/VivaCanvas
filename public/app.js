@@ -294,21 +294,16 @@ function speakSections(parts) {
   const queue = parts
     .filter((part) => part.text?.trim())
     .map((part) => {
-      const voices = speech
-        .getVoices()
-        .filter((v) => v.lang.toLowerCase().startsWith(part.lang));
-      const voice = voices.find((v) => v.localService) || voices[0];
-      if (!voice) return null;
       const u = new SpeechSynthesisUtterance(part.text);
-      u.voice = voice;
-      u.lang = voice.lang;
+      const voices = speech.getVoices().filter((v) => v.lang.toLowerCase().startsWith(part.lang));
+      const voice = voices.find((v) => v.localService) || voices[0];
+      // Some browsers populate voices asynchronously. A default voice is still
+      // valid, so do not reject speech just because the list is temporarily empty.
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = part.lang === "hi" ? "hi-IN" : "en-US";
       u.rate = speed;
       return u;
     });
-  if (queue.some((u) => !u)) {
-    status(t("noVoice"));
-    return;
-  }
+  if (!queue.length) return;
   speech.cancel();
   activeSpeech = queue;
   for (const u of queue) {
@@ -695,5 +690,6 @@ window.addEventListener("offline", () => status(t("offline")));
 localize();
 if (!navigator.onLine) status(t("offline"));
 speech?.getVoices();
+if (speech) speech.onvoiceschanged = () => speech.getVoices();
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("/sw.js").catch(() => {});
