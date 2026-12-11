@@ -673,7 +673,7 @@ function goHome() { persistNote(); $("workspaceView").hidden = true; $("homeView
 $("newNote").onclick = () => openNote(null);
 $("backHome").onclick = goHome;
 $("renameNote").onclick = () => { const title = window.prompt(t("renamePrompt"), activeNote?.title || t("newNoteLabel")); if (title?.trim()) { activeNote.title = title.trim(); $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; persistNote(); } };
-document.querySelectorAll(".suggestion").forEach((button) => button.onclick = () => { $("question").value = button.dataset.question; $("question").focus(); });
+document.querySelectorAll(".suggestion").forEach((button) => button.onclick = () => { $("question").value = button.dataset.question; submit(); });
 $("communityTab").onclick = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); renderCommunity(); };
 $("backHome").onclick = () => { goHome(); $("communityView").hidden = true; };
 $("headerSearch").onfocus = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); };
