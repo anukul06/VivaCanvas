@@ -416,10 +416,17 @@ function drawAnswer(focus = true) {
   heading.tabIndex = -1;
   const direct = node("p", a.answer, "direct");
   direct.lang = lang;
+  const talk = btn("🔊 Talk me through it", () =>
+    speakSections([
+      { text: a.answer, lang },
+      ...a.steps.map((text) => ({ text, lang })),
+    ]), "link");
+  talk.className += " talk-answer";
   root.append(
     badge,
     heading,
     direct,
+    talk,
     listen(a.answer, lang, t("speechSection")),
   );
   if (a.mode === "clarify" && a.clarification && a.clarification !== a.answer) {
