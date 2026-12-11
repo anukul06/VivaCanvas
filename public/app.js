@@ -640,7 +640,8 @@ $("renameNote").onclick = () => { const title = window.prompt(t("renamePrompt"),
 document.querySelectorAll(".suggestion").forEach((button) => button.onclick = () => { $("question").value = button.dataset.question; $("question").focus(); });
 $("communityTab").onclick = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); renderCommunity(); };
 $("backHome").onclick = () => { goHome(); $("communityView").hidden = true; };
-$("searchTop").onclick = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); $("communitySearch").focus(); renderCommunity(); };
+$("headerSearch").onfocus = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); };
+$("headerSearch").oninput = (event) => { $("communitySearch").value = event.target.value; renderCommunity(event.target.value); };
 $("chatTop").onclick = () => { $("communityView").hidden = false; $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityChat").hidden = false; $("workspaceLabel").textContent = t("chatOption"); };
 $("closeChat").onclick = () => { $("communityChat").hidden = true; };
 $("communitySearch").oninput = (event) => renderCommunity(event.target.value);
