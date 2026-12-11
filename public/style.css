@@ -460,3 +460,5 @@ button:hover, select:hover { background:#213437; color:#ffffff; }
 .notebook-grid{grid-template-columns:minmax(210px,.72fr) minmax(560px,2.5fr) minmax(245px,.9fr);gap:1.25rem}.chat-result h2{font-size:2rem}.chat-result .answer-detail{max-width:68ch;font-size:1rem}.chat-result details{max-width:72ch}
 @media(max-width:1050px){.notebook-grid{grid-template-columns:210px minmax(0,1fr)}.tools-panel{grid-column:1/-1}}
 @media(max-width:740px){.notebook-grid{display:flex;flex-direction:column}.chat-panel{order:1;width:100%}.resources-panel{order:2;width:100%}.tools-panel{order:3;width:100%}}
+.workspace-heading{align-items:flex-start;margin-top:1.25rem;margin-bottom:1.5rem}.workspace-heading h1{font-size:clamp(2.5rem,4.5vw,4.6rem);line-height:1.02;max-width:14ch;overflow-wrap:anywhere}.workspace-heading>button{white-space:nowrap;flex:0 0 auto;margin-top:1.2rem}
+@media(max-width:740px){.workspace-heading{margin-top:1rem}.workspace-heading h1{font-size:clamp(2.4rem,12vw,3.6rem);max-width:none}.workspace-heading>button{margin-top:0}}
