@@ -547,6 +547,7 @@ function persistNote() {
   activeNote.resources = pages.map((p) => ({ page: p.page, text: p.text, method: p.method }));
   activeNote.lastQuestion = current?.question || activeNote.lastQuestion || "";
   localStorage.setItem(notesKey, JSON.stringify([activeNote, ...notes]));
+  try { const auth = JSON.parse(localStorage.getItem("vivacanvas.auth") || "null"); if (auth?.token) fetch("/api/notes", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(activeNote) }).catch(() => {}); } catch {}
 }
 function renderNotes() {
   const root = $("noteLibrary");
