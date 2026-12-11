@@ -416,6 +416,8 @@ function drawAnswer(focus = true) {
   heading.tabIndex = -1;
   const direct = node("p", a.answer, "direct");
   direct.lang = lang;
+  const detailParagraph = a.knowledge || a.example ? node("p", a.knowledge || a.example, "answer-detail") : null;
+  if (detailParagraph) detailParagraph.lang = lang;
   const talk = btn("🔊 Talk me through it", () =>
     speakSections([
       { text: a.answer, lang },
@@ -426,6 +428,7 @@ function drawAnswer(focus = true) {
     badge,
     heading,
     direct,
+    ...(detailParagraph ? [detailParagraph] : []),
     talk,
     listen(a.answer, lang, t("speechSection")),
   );
@@ -629,7 +632,7 @@ function renderResources() {
   const root = $("resourceList"); if (!root) return;
   root.replaceChildren(); $("resourceCount").textContent = String(pages.length);
   if (!pages.length) { root.append(node("p", t("noResources"), "muted")); return; }
-  pages.forEach((p) => { const item = node("button", undefined, "resource-item"); item.type = "button"; item.append(node("span", p.method === "ocr" ? "▧" : "▤", "resource-icon"), node("span", `${t("page")} ${p.page}`, "resource-name"), node("span", p.method === "ocr" ? "OCR" : "TEXT", "resource-type")); item.onclick = () => { $("edit").hidden = false; $("edit").open = true; $("page-" + p.page)?.focus(); }; root.append(item); });
+  pages.forEach((p) => { const item = node("button", undefined, "resource-item"); item.type = "button"; const kind = p.method === "ocr" ? "OCR" : p.method === "pdf" ? "PDF" : "TEXT"; item.append(node("span", p.method === "ocr" ? "▧" : p.method === "pdf" ? "▥" : "▤", "resource-icon"), node("span", p.name || `${t("page")} ${p.page}`, "resource-name"), node("span", kind, "resource-type")); item.onclick = () => { if (p.method === "pdf") window.open("/media/machine-learning-r17a0534.pdf", "_blank", "noopener"); else { $("edit").hidden = false; $("edit").open = true; $("page-" + p.page)?.focus(); } }; root.append(item); });
 }
 function installSourcePicker() {
   const form = $("resourceForm"); if (!form || $("sourcePicker")) return;
@@ -670,7 +673,7 @@ function renderTools(answer) {
 }
 function openNote(id) {
   const demoScience = [{ page: 1, text: "Class 10 Science — Light\nReflection happens when light bounces from a surface. The angle of incidence equals the angle of reflection.", method: "text" }, { page: 2, text: "Class 10 Science — Electricity\nCurrent is the flow of electric charge. Ohm's law relates voltage, current and resistance: V = I × R.", method: "text" }, { page: 3, text: "Class 10 Science — Chemical reactions\nA chemical reaction forms new substances. Look for a colour change, gas, temperature change or precipitate.", method: "text" }];
-  const demoMl = [{ page: 1, text: "Machine Learning Basics — Features and labels\nA feature is an input used by a model. A label is the outcome the model learns to predict.", method: "text" }, { page: 2, text: "Machine Learning Basics — Learning types\nSupervised learning uses labelled examples. Unsupervised learning finds patterns in data without labels.", method: "text" }, { page: 3, text: "Machine Learning Basics — Evaluation\nUse a validation set to check generalisation. Accuracy, precision and recall measure different kinds of performance.", method: "text" }];
+  const demoMl = [{ page: 1, text: "Machine Learning Basics — Features and labels\nA feature is an input used by a model. A label is the outcome the model learns to predict.", method: "text" }, { page: 2, text: "Machine Learning Basics — Learning types\nSupervised learning uses labelled examples. Unsupervised learning finds patterns in data without labels.", method: "text" }, { page: 3, text: "Machine Learning Basics — Evaluation\nUse a validation set to check generalisation. Accuracy, precision and recall measure different kinds of performance.", method: "text" }, { page: 4, name: "Machine Learning (R17A0534) textbook", text: "Machine Learning (R17A0534) textbook resource. Use the prepared notes above for grounded answers.", method: "pdf" }];
   const note = id === "sample-seasons" ? { id, title: t("seasons"), resources: [], updated: new Date().toISOString(), sample: true } : id === "demo-science" ? { id, title: "Class 10 Science", resources: demoScience, updated: new Date().toISOString(), demo: true, lastQuestion: "Explain reflection and refraction with an example." } : id === "demo-ml" ? { id, title: "Machine Learning Basics", resources: demoMl, updated: new Date().toISOString(), demo: true, lastQuestion: "What is the difference between supervised and unsupervised learning?" } : noteStore().find((item) => item.id === id);
   activeNote = note || { id: crypto.randomUUID(), title: t("newNoteLabel"), resources: [], updated: new Date().toISOString() };
   pages = (activeNote.resources || []).map((p) => ({ ...p })); history = []; current = null; sourceFile = null; pasted = pages[0]?.method === "text" ? pages[0].text : "";
