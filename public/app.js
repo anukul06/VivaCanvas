@@ -774,7 +774,6 @@ $("mic").onclick = async () => {
 };
 window.addEventListener("offline", () => status(t("offline")));
 localize();
-installSourcePicker();
 installAccountUI();
 if (!navigator.onLine) status(t("offline"));
 speech?.getVoices();

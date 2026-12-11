@@ -23,7 +23,7 @@ export const words = {
   renamePrompt: ["Name this learning note", "इस सीखने के नोट का नाम रखें"],
   resourcesOverline: ["YOUR MATERIAL", "आपकी सामग्री"],
   resources: ["Resources", "संसाधन"],
-  addResource: ["Add notes or a resource", "नोट्स या सामग्री जोड़ें"],
+  addResource: ["Add notes/resources", "नोट्स/संसाधन जोड़ें"],
   resourceHint: ["PDF, photo or pasted text", "PDF, फ़ोटो या चिपकाया पाठ"],
   pasteResource: ["Paste notes", "नोट्स चिपकाएँ"],
   pastePlaceholder: ["Paste a passage or exercise here", "यहाँ कोई अंश या अभ्यास चिपकाएँ"],
