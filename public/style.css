@@ -393,6 +393,7 @@ select,textarea{color-scheme:dark}
 /* Final neutral accent pass: no purple or light homepage panels. */
 :root{--green:#58c7c2}.brand,.quiet{color:#9de4df}.quiet:hover{background:#1b292b}.primary{background:#198f94;border-color:#198f94}.primary:hover{background:#28adb0}.link{color:#8edbd7}.note-card:hover,.note-card:focus-visible,.resource-item:hover,.resource-item:focus-visible{outline-color:#58c7c2}.sample-note{background:#182527}.empty-orb{background:#213437;color:#78d5d0}.suggestion{background:#1b292b;border-color:#345256;color:#d9f3f1}.count{background:#213437;color:#9de4df}.resource-icon{background:#213437;color:#8edbd7}.dropzone{color:#9de4df;border-color:#4d7778}.dropzone:hover{background:#1b292b;border-color:#58c7c2}.flash-line{background:#1b292b;border-left-color:#58c7c2}.tools-panel blockquote{border-left-color:#58c7c2}.library-empty,.note-card,.card{background:#15171c}
 @media(max-width:740px){.top-nav{order:3;width:100%;margin:0}.community-search{width:100%}.community-search input{width:100%;min-width:0}}
+html{background:#0b0c0f}body{min-height:100vh;background:#0b0c0f}main{min-height:calc(100vh - 74px)}.spark{color:#78d5d0}.note-tag{color:#8edbd7}
 @media (max-width: 400px) {
   .bar {
     gap: 0.4rem;
