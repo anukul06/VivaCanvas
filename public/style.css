@@ -449,3 +449,4 @@ button:hover, select:hover { background:#213437; color:#ffffff; }
 .primary { background:#198f94; color:#ffffff; border-color:#198f94; }
 .sequence li { background:#1b292b; color:#eef2f4; border-inline-start-color:#58c7c2; }
 .source-editor textarea, .resources-panel textarea { background:#181a20; color:#eef2f4; border-color:#3b414b; }
+.visual-video { display:block; width:100%; max-height:15rem; margin:.85rem 0 .25rem; border:1px solid #30343d; border-radius:.7rem; background:#050607; }

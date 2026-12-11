@@ -647,7 +647,10 @@ function renderTools(answer) {
   $("flashNotes").replaceChildren();
   const flash = answer.steps?.length ? answer.steps.slice(0, 3) : [answer.answer];
   flash.forEach((line) => $("flashNotes").append(node("p", line, "flash-line")));
-  $("visualNotes").replaceChildren(node("p", answer.visual?.description || t("visualEmpty"), "muted"));
+  $("visualNotes").replaceChildren(
+    node("p", answer.visual?.description || t("visualEmpty"), "muted"),
+    $("visualVideo"),
+  );
   $("sourceNotes").replaceChildren();
   (answer.refs || []).forEach((ref) => $("sourceNotes").append(node("blockquote", `${t("page")} ${ref.page}\n${ref.quote}`)));
   if (!answer.refs?.length) $("sourceNotes").append(node("p", t("sourceEmpty"), "muted"));
