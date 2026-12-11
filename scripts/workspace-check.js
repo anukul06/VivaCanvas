@@ -40,7 +40,7 @@ try {
   assert.equal(await page.locator("#question").inputValue(), "Why do the seasons change?");
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: notebook home, new note, pasted resource, suggestion, persistence and sample note.",
+    "PASS: notebook home, new note, document upload, suggestion, persistence and sample note.",
   );
 } finally {
   await browser.close();
