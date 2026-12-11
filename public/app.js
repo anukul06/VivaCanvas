@@ -48,6 +48,7 @@ function localize() {
   if (current) drawAnswer(false);
   if (!$("shelf").hidden) showSaved(false);
   renderNotes();
+  renderCommunity();
 }
 $("ui").onchange = () => {
   status("");
@@ -568,6 +569,24 @@ function renderNotes() {
     root.append(card);
   });
 }
+const communityNotes = [
+  { name: "Aarav", subject: "Operating Systems", detail: "I learn with tiny diagrams and explain each process aloud.", tag: "Study method" },
+  { name: "Meera", subject: "Biology basics", detail: "Short Hindi summaries helped me remember the difficult words.", tag: "Hindi learning" },
+  { name: "Kabir", subject: "Algorithms", detail: "I turn every chapter into three flashcards and one practice question.", tag: "Exam prep" },
+];
+function renderCommunity(filter = $("communitySearch")?.value || "") {
+  const root = $("communityGrid"); if (!root) return;
+  root.replaceChildren();
+  const query = filter.trim().toLowerCase();
+  communityNotes.filter((item) => !query || `${item.name} ${item.subject} ${item.detail}`.toLowerCase().includes(query)).forEach((item) => {
+    const card = node("article", undefined, "community-card");
+    card.append(node("div", item.name.slice(0, 1), "avatar"), node("span", item.tag, "note-tag"), node("h2", item.subject), node("p", item.detail));
+    const row = node("div", undefined, "community-card-actions");
+    row.append(node("small", `${item.name} · student notebook`), btn(t("chatOption"), () => { $("communityChat").hidden = false; }, "quiet"));
+    card.append(row); root.append(card);
+  });
+  if (!root.children.length) root.append(node("p", "No community notebooks match that search.", "muted"));
+}
 function renderResources() {
   const root = $("resourceList"); if (!root) return;
   root.replaceChildren(); $("resourceCount").textContent = String(pages.length);
@@ -597,6 +616,12 @@ $("newNote").onclick = () => openNote(null);
 $("backHome").onclick = goHome;
 $("renameNote").onclick = () => { const title = window.prompt(t("renamePrompt"), activeNote?.title || t("newNoteLabel")); if (title?.trim()) { activeNote.title = title.trim(); $("noteTitle").textContent = activeNote.title; $("workspaceLabel").textContent = activeNote.title; persistNote(); } };
 document.querySelectorAll(".suggestion").forEach((button) => button.onclick = () => { $("question").value = button.dataset.question; $("question").focus(); });
+$("communityTab").onclick = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); renderCommunity(); };
+$("backHome").onclick = () => { goHome(); $("communityView").hidden = true; };
+$("searchTop").onclick = () => { $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityView").hidden = false; $("workspaceLabel").textContent = t("communityTitle"); $("communitySearch").focus(); renderCommunity(); };
+$("chatTop").onclick = () => { $("communityView").hidden = false; $("homeView").hidden = true; $("workspaceView").hidden = true; $("communityChat").hidden = false; $("workspaceLabel").textContent = t("chatOption"); };
+$("closeChat").onclick = () => { $("communityChat").hidden = true; };
+$("communitySearch").oninput = (event) => renderCommunity(event.target.value);
 function saveAnswer() {
   try {
     const items = storeRead(),
