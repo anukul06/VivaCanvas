@@ -615,6 +615,14 @@ function installSourcePicker() {
   [["◎", "Web"], ["◆", "Google Drive"], ["↗", "Connect an app"]].forEach(([icon, label]) => { const button = document.createElement("button"); button.type = "button"; button.dataset.source = label; button.innerHTML = `<span aria-hidden="true">${icon}</span><span>${label}</span>${label !== "Connect an app" ? '<span class="source-check">✓</span>' : ""}`; button.onclick = () => status(label === "Connect an app" ? "App connections will be available when an account is connected." : `${label} source selection is ready for connection.`); options.append(button); });
   details.append(options); form.prepend(details);
 }
+function installAccountUI() {
+  const tools = document.querySelector(".tools"); if (!tools || $("accountButton")) return;
+  const button = document.createElement("button"); button.id = "accountButton"; button.className = "quiet"; button.type = "button"; button.textContent = "Account"; tools.prepend(button);
+  const dialog = document.createElement("dialog"); dialog.id = "accountDialog"; dialog.innerHTML = '<form method="dialog" class="account-form"><button class="dialog-close" value="cancel">×</button><p class="overline">YOUR LEARNING PROFILE</p><h2>Personalise your tutor</h2><p>Tell VivaCanvas how you understand best. This preference shapes explanations and chat tone.</p><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>How should your tutor explain things?<textarea name="style" maxlength="1000" required placeholder="For example: use simple language, examples, and encouraging step-by-step guidance."></textarea><div class="account-actions"><button type="button" class="quiet" data-auth="login">Log in</button><button type="submit" class="primary" data-auth="signup">Create account</button></div><p class="account-status" role="status"></p></form>';
+  document.body.append(dialog); button.onclick = () => dialog.showModal();
+  const submit = async (mode) => { const form = dialog.querySelector("form"), statusNode = dialog.querySelector(".account-status"), body = { email: form.email.value, password: form.password.value, style: { instruction: form.style.value } }; statusNode.textContent = "Saving…"; try { const response = await fetch(`/api/auth/${mode}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); const data = await response.json(); if (!response.ok) throw Error(data.error); localStorage.setItem("vivacanvas.auth", JSON.stringify(data)); statusNode.textContent = "Profile saved. Your tutor is ready."; button.textContent = data.user.email; } catch (error) { statusNode.textContent = error.message === "exists" ? "That email already has an account. Log in instead." : "Could not save the account. Check the details and try again."; } };
+  dialog.querySelector("form").onsubmit = (event) => { event.preventDefault(); submit("signup"); }; dialog.querySelector('[data-auth="signup"]').onclick = () => submit("signup"); dialog.querySelector('[data-auth="login"]').onclick = () => submit("login");
+}
 function renderTools(answer) {
   if (!$("toolsContent")) return;
   $("toolsEmpty").hidden = Boolean(answer); $("toolsContent").hidden = !answer;
@@ -751,6 +759,7 @@ $("mic").onclick = async () => {
 window.addEventListener("offline", () => status(t("offline")));
 localize();
 installSourcePicker();
+installAccountUI();
 if (!navigator.onLine) status(t("offline"));
 speech?.getVoices();
 if (speech) speech.onvoiceschanged = () => speech.getVoices();
