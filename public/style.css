@@ -396,6 +396,7 @@ select,textarea{color-scheme:dark}
 html{background:#0b0c0f}body{min-height:100vh;background:#0b0c0f}main{min-height:calc(100vh - 74px)}.spark{color:#78d5d0}.note-tag{color:#8edbd7}
 #status:not(:empty){background:#182527;color:#c7e8e5;border-inline-start-color:#58c7c2}
 .composer-actions select,.tools select{background:#181a20;color:#eef2f4;border-color:#3b414b}
+#mic{display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid #3b6668;border-radius:50%;background:#182527;color:#9de4df;text-decoration:none;font-size:1.15rem;padding:0}#mic:hover{background:#213437}#mic:disabled{opacity:.55;cursor:not-allowed}
 @media (max-width: 400px) {
   .bar {
     gap: 0.4rem;

@@ -40,8 +40,9 @@ function localize() {
   $("size").setAttribute("aria-label", "A+ · " + t("sizeLabel"));
   document.querySelectorAll("[data-t-placeholder]").forEach((n) => (n.placeholder = t(n.dataset.tPlaceholder)));
   $("question").placeholder = t("placeholder");
-  $("mic").textContent = t(Rec ? "mic" : "micOff");
-  $("mic").disabled = !Rec;
+  $("mic").innerHTML = `<span aria-hidden="true">🎙</span>`;
+  $("mic").setAttribute("aria-label", t(Rec ? "mic" : "micOff"));
+  $("mic").disabled = false;
   $("submit").title = t("needsConnection");
   $("question").lang = $("language").value;
   drawPages();
@@ -676,10 +677,22 @@ function showSaved(focus = true) {
 // Saved answers remain available inside each learning note through the browser store.
 // The sample lesson is available through a seeded note when needed.
 let recognition;
-$("mic").onclick = () => {
-  if (!Rec) return;
+$("mic").onclick = async () => {
   if (recognition) {
     recognition.stop();
+    return;
+  }
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw Error("unsupported");
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((track) => track.stop());
+  } catch {
+    status(t("micError"));
+    $("question").focus();
+    return;
+  }
+  if (!Rec) {
+    status(t("micOff"));
     return;
   }
   recognition = new Rec();
@@ -699,12 +712,14 @@ $("mic").onclick = () => {
   recognition.onend = () => {
     recognition = null;
     $("submit").disabled = false;
-    $("mic").textContent = t("mic");
+    $("mic").innerHTML = `<span aria-hidden="true">🎙</span>`;
+    $("mic").setAttribute("aria-label", t("mic"));
   };
   try {
     recognition.start();
     $("submit").disabled = true;
-    $("mic").textContent = t("stop");
+    $("mic").innerHTML = `<span aria-hidden="true">■</span>`;
+    $("mic").setAttribute("aria-label", t("stop"));
     status(t("listening"));
   } catch {
     recognition = null;
