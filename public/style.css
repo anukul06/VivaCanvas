@@ -452,18 +452,3 @@ button:hover, select:hover { background:#213437; color:#ffffff; }
 .source-editor textarea, .resources-panel textarea { background:#181a20; color:#eef2f4; border-color:#3b414b; }
 .visual-video { display:block; width:100%; max-height:15rem; margin:.85rem 0 .25rem; border:1px solid #30343d; border-radius:.7rem; background:#050607; }
 .flash-card{margin:.6rem 0;border:1px solid #30343d;border-radius:.65rem;background:#111315;padding:.7rem .8rem}.flash-card summary{color:#9de4df;font-weight:700;cursor:pointer}.flash-card-answer{margin:.65rem 0 0;color:#eef2f4;line-height:1.45;font-size:.86rem}
-/* VivaCanvas logo palette: airy sky blue surfaces with deep navy ink. */
-:root{--ink:#09294f;--muted:#466887;--line:#b9d8ee;--green:#087fc5;color-scheme:light}
-html,body{background:#e8f5ff;color:var(--ink)}
-header{background:#d8eeff;border-bottom-color:#a9d2ec}
-.brand,.quiet{color:#075d9d}.mark{background:#0a66ad;color:#e8f7ff;border-color:#0a66ad}
-.brand-logo{background:#d8eeff}
-.card,.note-card,.library-empty{background:#f7fcff;border-color:#b9d8ee;box-shadow:0 16px 42px #367fa51f}
-.panel-heading{border-bottom-color:#c6dfef}.resource-item:hover,.resource-item:focus-visible{background:#dff2ff;outline-color:#1aa5e8}
-.resource-icon,.count{background:#d4efff;color:#087fc5}.resource-type,.note-card small,.note-meta{color:#466887}
-.dropzone{background:#f7fcff;color:#087fc5;border-color:#61b7e8}.dropzone:hover{background:#def2ff;border-color:#087fc5}
-.chat-result,.chat-composer{background:#f7fcff;border-color:#c6dfef}.chat-composer textarea,.source-editor textarea,.resources-panel textarea{background:#ffffff;color:#09294f;border-color:#a9cce4}
-.chat-empty h3,.chat-result h2{color:#09294f}.empty-orb{background:#d4efff;color:#087fc5}.suggestion{background:#e1f4ff;border-color:#acd9f0;color:#075d9d}
-.tools-panel details{border-color:#c6dfef}.flash-card{background:#eaf7ff;border-color:#9bcce8}.flash-card summary{color:#075d9d}.flash-card-answer{color:#173f63}.visual-video{border-color:#9bcce8;background:#d7efff}.primary{background:#0b8dcc;border-color:#0b8dcc;color:white}.primary:hover{background:#0875ad}.link{color:#087fc5}.overline,.note-tag{color:#0877b8}.intro,.muted,.tools-empty,.privacy-note{color:#466887}
-button,select,textarea,input{background:#fff;color:#09294f;border-color:#a9cce4}.composer-actions select,.tools select{background:#fff;color:#09294f;border-color:#a9cce4}
-.status,#status:not(:empty){background:#d6efff;color:#124a70;border-inline-start-color:#0b8dcc}
