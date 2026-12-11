@@ -1,4 +1,4 @@
-const cacheName = "vivacanvas-shell-1";
+const cacheName = "vivacanvas-shell-2";
 const shell = ["/", "/app.js", "/style.css", "/words.js", "/sample.js"];
 self.addEventListener("install", (event) =>
   event.waitUntil(

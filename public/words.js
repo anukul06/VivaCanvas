@@ -107,8 +107,8 @@ export const words = {
     "सुन रहे हैं। उत्तर पाने से पहले लिखे शब्द जाँचें।",
   ],
   micError: [
-    "Dictation stopped or permission denied. Type or edit your question.",
-    "माइक्रोफ़ोन बंद है या अनुमति नहीं मिली। प्रश्न टाइप करें या सुधारें।",
+    "Microphone access is blocked. Use the browser lock icon to allow Microphone for this site, then reload.",
+    "माइक्रोफ़ोन की अनुमति बंद है। ब्राउज़र के लॉक आइकन से इस साइट के लिए माइक्रोफ़ोन की अनुमति दें और फिर पृष्ठ री-लोड करें।",
   ],
   transcript: [
     "Transcript ready to edit. Choose Get answer when ready.",
